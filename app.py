@@ -362,7 +362,7 @@ st.markdown(
 
 with st.sidebar:
 
-    st.title("ðŸ©º Diabetes ML")
+    st.title("A Diabetes Prediction System")
 
     st.caption("CDC Diabetes Health Indicators")
 

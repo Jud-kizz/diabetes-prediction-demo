@@ -1,46 +1,71 @@
-# Diabetes Risk Prediction System
+# A Diabetes Prediction System
 
-A machine-learning project developed using the CDC Diabetes Health Indicators dataset. The system uses a HistGradientBoosting classifier to estimate the likelihood of belonging to the diabetes or prediabetes class based on 21 health and demographic indicators.
+A machine learning project built with Python and Streamlit using the CDC Diabetes Health Indicators dataset. The project has two separate applications: a public portfolio demonstration and a private production-oriented system.
 
-## Project Overview
+**Public Demo:** https://judkizz-diabetes-prediction-demo.streamlit.app/
 
-This project has two separate implementations:
+## Project Architecture
 
-### 1. Public Demonstration Application
+The project is divided into two environments.
 
-A Streamlit application that demonstrates the machine-learning model and prediction functionality.
+### 1. Public Portfolio Demonstration
+
+The public application demonstrates the trained machine learning model and its prediction capabilities.
 
 Features:
-- Individual predictions using 21 input features.
-- CSV batch prediction.
-- Input validation.
+- Individual predictions through an interactive form.
+- CSV batch predictions.
 - Downloadable prediction results.
-- Model performance information.
+- Model information and evaluation metrics.
+- Input validation.
 
-### 2. Private Production-Oriented Implementation
+This application uses the trained CDC model and operates independently of the private database.
 
-A separate database-connected application developed to explore the operational requirements of a machine-learning prediction system.
+### 2. Private Production System
 
-Features:
-- Neon PostgreSQL integration.
-- Individual and batch prediction storage.
-- Prediction history.
-- Prediction monitoring dashboard.
-- Data drift monitoring.
-- Verified outcome tracking.
-- Controlled model retraining workflow.
+A separate Streamlit application connected to a Neon PostgreSQL database. It extends the prediction workflow with persistent records, monitoring, and model lifecycle management.
 
-The private implementation is maintained separately and is not included in this repository.
+Implemented capabilities:
 
-## Machine Learning
+- **Individual and batch predictions:** Generate predictions using the registered CDC model.
+- **Prediction storage:** Save prediction records and their input features in Neon PostgreSQL.
+- **Prediction history:** Retrieve and review previously generated predictions.
+- **Model version tracking:** Associate predictions with registered model versions and thresholds.
+- **Monitoring dashboard:** Track prediction volume, class distribution, prediction sources, and probability patterns.
+- **Data drift monitoring:** Compare incoming production data with the reference dataset.
+- **Verified outcome management:** Record independently verified outcomes against stored predictions.
+- **Model performance monitoring:** Evaluate model performance when verified outcomes become available.
+- **Controlled retraining workflow:** Evaluate candidate models using verified outcomes before considering any production model update.
 
-**Dataset:** CDC Diabetes Health Indicators  
-**Algorithm:** HistGradientBoosting Classifier  
-**Model version:** cdc-v1.0  
-**Input features:** 21  
-**Decision threshold:** 0.25
+The private application is maintained separately from the public demonstration. Its database connection and production records are not included in the public repository.
 
-### Held-out Test Performance
+## Dataset
+
+The project uses the CDC Diabetes Health Indicators dataset from the UCI Machine Learning Repository.
+
+- Dataset records: 253,680
+- Input features: 21
+- Target variable: `Diabetes_binary`
+- Class 0: No diabetes
+- Class 1: Diabetes or prediabetes
+
+Dataset source: https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators
+
+## Model Development
+
+Three classification algorithms were evaluated:
+
+- Logistic Regression
+- Random Forest
+- HistGradientBoosting
+
+HistGradientBoosting was selected as the current model based on its performance across the evaluation metrics.
+
+The classification threshold was set to 0.25 following threshold analysis.
+
+## Model Performance
+
+Evaluation was conducted on a held-out test set.
 
 | Metric | Result |
 |---|---:|
@@ -51,33 +76,41 @@ The private implementation is maintained separately and is not included in this 
 | ROC-AUC | 83.00% |
 | PR-AUC | 43.20% |
 
-The decision threshold was selected during model evaluation. The positive class represents diabetes or prediabetes in the source dataset.
+These results reflect performance on the evaluation dataset and do not establish clinical validity.
 
-## Technologies
+## Technologies Used
 
 - Python
 - Pandas
 - NumPy
 - Scikit-learn
 - Streamlit
+- PostgreSQL
+- Neon
 - Joblib
-- PostgreSQL and Neon (private implementation)
 
-## Run Locally
+## Public Demo: Run Locally
 
-Clone this repository and install the dependencies:
+Clone the public repository:
+
+```bash
+git clone https://github.com/Jud-kizz/diabetes-prediction-demo.git
+cd diabetes-prediction-demo
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the application:
+Run the application:
 
 ```bash
 streamlit run app.py
 ```
 
-## Repository Structure
+## Public Repository Structure
 
 ```text
 diabetes-prediction-demo/
@@ -88,10 +121,16 @@ diabetes-prediction-demo/
     └── histgradientboosting_final.joblib
 ```
 
-## Limitations
+## Important Limitations
 
-This project is a machine-learning demonstration and is not a clinically validated diagnostic tool. Its predictions should not be used as a substitute for medical assessment or laboratory testing.
+This project is an educational and technical demonstration, not a clinically validated diagnostic system. Its predictions should not be used as medical diagnoses or to make treatment decisions.
+
+The private production workflow includes monitoring and verified-outcome capabilities, but reliable real-world performance assessment and retraining depend on collecting sufficient independently verified outcomes.
 
 ## Author
 
-Judah Anuulopo
+**Judah Anuulopo**
+
+GitHub: https://github.com/Jud-kizz
+
+LinkedIn: https://linkedin.com/in/anuulopojudah

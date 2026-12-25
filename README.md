@@ -4,6 +4,20 @@ A machine learning project built with Python and Streamlit using the CDC Diabete
 
 **Public Demo:** https://judkizz-diabetes-prediction-demo.streamlit.app/
 
+## Application Screenshots
+
+### Application Overview
+![Application Overview](screenshots/Application%20Overview.png)
+
+### Individual Prediction
+![Individual Prediction](screenshots/Individual%20Prediction.png)
+
+### Batch Prediction
+![Batch Prediction](screenshots/Batch%20Prediction.png)
+
+### Model Information
+![Model Information](screenshots/Model%20Information.png)
+
 ## Project Architecture
 
 The project is divided into two environments.

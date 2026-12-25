@@ -131,8 +131,13 @@ diabetes-prediction-demo/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-└── models/
-    └── histgradientboosting_final.joblib
+├── models/
+│   └── histgradientboosting_final.joblib
+└── screenshots/
+    ├── Application Overview.png
+    ├── Individual Prediction.png
+    ├── Batch Prediction.png
+    └── Model Information.png
 ```
 
 ## Important Limitations

@@ -92,6 +92,42 @@ Evaluation was conducted on a held-out test set.
 
 These results reflect performance on the evaluation dataset and do not establish clinical validity.
 
+## Technical Decisions and Evaluation
+
+### Handling Class Imbalance
+
+The dataset contains a higher proportion of negative cases than positive cases. Approximately 86.07% of records belong to class 0, while 13.93% belong to class 1.
+
+Because of this imbalance, accuracy alone was not sufficient for evaluating the models. Precision, recall, F1-score, ROC-AUC, and PR-AUC were also considered to provide a broader assessment of classification performance.
+
+### Model Selection
+
+Three classification algorithms were evaluated:
+
+- Logistic Regression
+- Random Forest
+- HistGradientBoosting
+
+HistGradientBoosting was selected as the current model based on its overall evaluation results. It achieved an ROC-AUC of 83.00% and an F1-score of 46.79% on the held-out test set.
+
+### Classification Threshold
+
+The classification threshold was set to 0.25 following threshold analysis rather than relying on the default 0.50 threshold.
+
+At this threshold, the model achieved:
+
+- Recall: 57.58%
+- Precision: 39.40%
+- F1-score: 46.79%
+
+This reflects a trade-off between identifying positive cases and limiting false-positive predictions. The threshold is a modelling decision for this dataset and should not be interpreted as a clinically established cutoff.
+
+### Evaluation Limitations
+
+The evaluation results are based on the CDC Diabetes Health Indicators dataset. They do not establish how the model will perform in a different population or real-world clinical setting.
+
+The project therefore treats predictions as machine learning outputs rather than medical diagnoses. Further performance assessment requires independently verified outcomes.
+
 ## Technologies Used
 
 - Python

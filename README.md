@@ -1,8 +1,13 @@
 # A Diabetes Prediction System
 
-A machine learning project built with Python and Streamlit using the CDC Diabetes Health Indicators dataset. The project has two separate applications: a public portfolio demonstration and a private production-oriented system.
+A machine learning project built with Python and Streamlit using the **CDC Diabetes Health Indicators** dataset. It contains two separate applications:
 
-**Public Demo:** https://judkizz-diabetes-prediction-demo.streamlit.app/
+- A **public portfolio demo** for individual and CSV-based predictions.
+- A **separate private application** for prediction storage, monitoring, verified outcomes, and controlled model evaluation.
+
+The public demo is available here:
+
+**Live application:** https://judkizz-diabetes-prediction-demo.streamlit.app/
 
 ## Application Screenshots
 
@@ -20,50 +25,53 @@ A machine learning project built with Python and Streamlit using the CDC Diabete
 
 ## Project Architecture
 
-The project is divided into two environments.
+The project is maintained as two separate applications with different purposes.
 
-### 1. Public Portfolio Demonstration
+### 1. Public Portfolio Demo
 
-The public application demonstrates the trained machine learning model and its prediction capabilities.
+The public Streamlit application demonstrates the trained model and its prediction workflow.
 
-Features:
+**Features**
 - Individual predictions through an interactive form.
 - CSV batch predictions.
 - Downloadable prediction results.
 - Model information and evaluation metrics.
-- Input validation.
+- Input validation for required features and supported value ranges.
 
-This application uses the trained CDC model and operates independently of the private database.
+The public demo runs independently of the private database. It does not store prediction records in Neon.
 
-### 2. Private Production System
+### 2. Private Monitoring and Model-Management Application
 
-A separate Streamlit application connected to a Neon PostgreSQL database. It extends the prediction workflow with persistent records, monitoring, and model lifecycle management.
+A separate Streamlit application connected to a Neon PostgreSQL database. It extends the prediction workflow with persistent records and model-monitoring capabilities.
 
-Implemented capabilities:
-
+**Implemented capabilities**
 - **Individual and batch predictions:** Generate predictions using the registered CDC model.
 - **Prediction storage:** Save prediction records and their input features in Neon PostgreSQL.
 - **Prediction history:** Retrieve and review previously generated predictions.
-- **Model version tracking:** Associate predictions with registered model versions and thresholds.
-- **Monitoring dashboard:** Track prediction volume, class distribution, prediction sources, and probability patterns.
-- **Data drift monitoring:** Compare incoming production data with the reference dataset.
+- **Model version tracking:** Associate predictions with registered model versions and decision thresholds.
+- **Monitoring dashboard:** Review prediction volume, class distribution, prediction sources, and probability patterns.
+- **Data drift monitoring:** Compare incoming prediction data with the reference dataset.
 - **Verified outcome management:** Record independently verified outcomes against stored predictions.
-- **Model performance monitoring:** Evaluate model performance when verified outcomes become available.
-- **Controlled retraining workflow:** Evaluate candidate models using verified outcomes before considering any production model update.
+- **Verified performance monitoring:** Evaluate model performance when verified outcomes are available.
+- **Controlled retraining workflow:** Evaluate candidate models using verified outcomes before considering a model update.
 
-The private application is maintained separately from the public demonstration. Its database connection and production records are not included in the public repository.
+The private application is separate from this public repository. Its database connection, credentials, private code, and prediction records are not included here. It is a development/monitoring application and should not be treated as a fully production-hardened or clinically validated system.
 
 ## Dataset
 
-The project uses the CDC Diabetes Health Indicators dataset from the UCI Machine Learning Repository.
+The project uses the **CDC Diabetes Health Indicators** dataset from the UCI Machine Learning Repository.
 
-- Dataset records: 253,680
-- Input features: 21
-- Target variable: `Diabetes_binary`
-- Class 0: No diabetes
-- Class 1: Diabetes or prediabetes
+| Dataset detail | Description |
+|---|---|
+| Records | 253,680 |
+| Input features | 21 |
+| Target variable | `Diabetes_binary` |
+| Class 0 | No diabetes |
+| Class 1 | Diabetes or prediabetes |
 
-Dataset source: https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators
+The target's positive class combines diabetes and prediabetes; it should not be interpreted as a confirmed diagnosis of diabetes for an individual.
+
+**Dataset source:** https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators
 
 ## Model Development
 
@@ -73,13 +81,13 @@ Three classification algorithms were evaluated:
 - Random Forest
 - HistGradientBoosting
 
-HistGradientBoosting was selected as the current model based on its performance across the evaluation metrics.
+HistGradientBoosting was selected as the current model based on its overall evaluation results. The classification threshold was set to **0.25** following threshold analysis.
 
-The classification threshold was set to 0.25 following threshold analysis.
+The dataset has an imbalanced target distribution: approximately 86.07% of records belong to class 0 and 13.93% to class 1. For that reason, accuracy was considered alongside precision, recall, F1-score, ROC-AUC, and PR-AUC.
 
 ## Model Performance
 
-Evaluation was conducted on a held-out test set.
+The selected HistGradientBoosting model was evaluated on a held-out test set.
 
 | Metric | Result |
 |---|---:|
@@ -90,43 +98,19 @@ Evaluation was conducted on a held-out test set.
 | ROC-AUC | 83.00% |
 | PR-AUC | 43.20% |
 
-These results reflect performance on the evaluation dataset and do not establish clinical validity.
+### Understanding the decision threshold
 
-## Technical Decisions and Evaluation
+The model uses a threshold of 0.25 to convert predicted probabilities into class predictions. At this threshold, the evaluation results include 57.58% recall and 39.40% precision.
 
-### Handling Class Imbalance
+This represents a trade-off between identifying positive-class records and limiting false-positive predictions. The threshold is a modelling choice for this dataset, not a clinically established cutoff.
 
-The dataset contains a higher proportion of negative cases than positive cases. Approximately 86.07% of records belong to class 0, while 13.93% belong to class 1.
+## Evaluation Limitations
 
-Because of this imbalance, accuracy alone was not sufficient for evaluating the models. Precision, recall, F1-score, ROC-AUC, and PR-AUC were also considered to provide a broader assessment of classification performance.
+These metrics describe performance on the held-out dataset. They do not establish how the model will perform on a different population or in a real-world healthcare setting.
 
-### Model Selection
+The dataset's positive class represents diabetes or prediabetes, and the model's output is a statistical classification rather than a medical diagnosis. Independent validation and appropriately verified outcomes would be needed to assess performance beyond the original evaluation dataset.
 
-Three classification algorithms were evaluated:
-
-- Logistic Regression
-- Random Forest
-- HistGradientBoosting
-
-HistGradientBoosting was selected as the current model based on its overall evaluation results. It achieved an ROC-AUC of 83.00% and an F1-score of 46.79% on the held-out test set.
-
-### Classification Threshold
-
-The classification threshold was set to 0.25 following threshold analysis rather than relying on the default 0.50 threshold.
-
-At this threshold, the model achieved:
-
-- Recall: 57.58%
-- Precision: 39.40%
-- F1-score: 46.79%
-
-This reflects a trade-off between identifying positive cases and limiting false-positive predictions. The threshold is a modelling decision for this dataset and should not be interpreted as a clinically established cutoff.
-
-### Evaluation Limitations
-
-The evaluation results are based on the CDC Diabetes Health Indicators dataset. They do not establish how the model will perform in a different population or real-world clinical setting.
-
-The project therefore treats predictions as machine learning outputs rather than medical diagnoses. Further performance assessment requires independently verified outcomes.
+The private monitoring and retraining workflow is designed to use independently verified outcomes. Model-generated predictions must not be treated as ground-truth labels for retraining.
 
 ## Technologies Used
 
@@ -139,22 +123,22 @@ The project therefore treats predictions as machine learning outputs rather than
 - Neon
 - Joblib
 
-## Public Demo: Run Locally
+## Run the Public Demo Locally
 
-Clone the public repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/Jud-kizz/diabetes-prediction-demo.git
 cd diabetes-prediction-demo
 ```
 
-Install dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application:
+Start the Streamlit application:
 
 ```bash
 streamlit run app.py
@@ -176,16 +160,13 @@ diabetes-prediction-demo/
     └── Model Information.png
 ```
 
-## Important Limitations
+## Important Notice
 
-This project is an educational and technical demonstration, not a clinically validated diagnostic system. Its predictions should not be used as medical diagnoses or to make treatment decisions.
-
-The private production workflow includes monitoring and verified-outcome capabilities, but reliable real-world performance assessment and retraining depend on collecting sufficient independently verified outcomes.
+This project is an educational and technical demonstration. It is **not a clinically validated diagnostic system**. Do not use its predictions to diagnose a medical condition, make treatment decisions, or replace advice from a qualified healthcare professional.
 
 ## Author
 
 **Judah Anuulopo**
 
-GitHub: https://github.com/Jud-kizz
-
-LinkedIn: https://linkedin.com/in/anuulopojudah
+- GitHub: https://github.com/Jud-kizz
+- LinkedIn: https://linkedin.com/in/anuulopojudah
